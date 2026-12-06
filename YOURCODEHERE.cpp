@@ -83,11 +83,9 @@ int validateConfiguration(std::string configuration){
     int il1Latency = 1 + configurationDimsAsInts[15];
 
     // Calculate required L1 cache latencies
-    int requiredDl1Latency = 1 + log2(dl1Size / 8192)
-                            + configurationDimsAsInts[7];
+    int requiredDl1Latency = 1 + log2(dl1Size / 8192) + configurationDimsAsInts[7];
 
-    int requiredIl1Latency = 1 + log2(il1Size / 8192)
-                            + configurationDimsAsInts[9];
+    int requiredIl1Latency = 1 + log2(il1Size / 8192) + configurationDimsAsInts[9];
 
     // Validate L1 cache latencies
     if (dl1Latency != requiredDl1Latency)
@@ -99,8 +97,7 @@ int validateConfiguration(std::string configuration){
     int ul2Latency = 5 + configurationDimsAsInts[16];
 
     // Calculate required L2 cache latency
-    int requiredUl2Latency = 7 + log2(ul2Size / 131072)
-                            + configurationDimsAsInts[12] - 2;
+    int requiredUl2Latency = 7 + log2(ul2Size / 131072) + configurationDimsAsInts[12] - 2;
 
     // Validate L2 cache latency
     if (ul2Latency != requiredUl2Latency)
@@ -248,16 +245,13 @@ std::string YourProposalFunction(
     }
 
     // Update DL1 latency index
-    configuration[14] = log2(dl1Size / 8192.0)
-                        + configuration[7];
+    configuration[14] = log2(dl1Size / 8192.0) + configuration[7];
 
     // Update IL1 latency index
-    configuration[15] = log2(il1Size / 8192.0)
-                        + configuration[9];
+    configuration[15] = log2(il1Size / 8192.0) + configuration[9];
 
     // Update UL2 latency index
-    configuration[16] = log2(ul2Size / 131072.0)
-                        + configuration[12];
+    configuration[16] = log2(ul2Size / 131072.0) + configuration[12];
 
     // Convert modified array into a configuration string
     std::string proposedConfiguration =
